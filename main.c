@@ -10,6 +10,7 @@ int main(){
     double c;
     double fc;
     double c_old;
+    int no_root = 0;
 
     printf("please enter initial points smaller then larger: \nPoint 1: ");
     scanf("%lf", &a);
@@ -69,6 +70,24 @@ int main(){
     x = b;
     fb = te_eval(expr);
 
+    if(fa == 0){
+        printf("root found at x  =%lf with f(x) = %lf after %d iterations",a,fa,1);
+        no_root = 1;
+        break;
+    }
+
+    if(fb == 0){
+        printf("root found at x  =%lf with f(x) = %lf after %d iterations",b,fb,1);
+        no_root = 1;
+        break;
+    }
+
+    if(fa * fb> 0){
+    printf("error function doesn't have root in interval");
+    no_root = 1;
+    break;
+    }
+
     //evaluating c and fc
     c = b - ((fb*(b-a)) / (fb-fa));
     x = c;
@@ -99,7 +118,9 @@ int main(){
     c_old = c;
     }
 
+    if (no_root==0){
     printf("root found at x  =%lf with f(x) = %lf after %d iterations", c, fc, no_iterations);
+    }
     te_free(expr);
     return 0;
 
